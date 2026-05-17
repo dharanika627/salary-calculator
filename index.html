@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Salary & Tax Calculator 2024-25 | New & Old Regime | Free Tool</title>
+<meta name="description" content="Free Indian salary tax calculator for FY 2024-25. Calculate income tax under New Tax Regime and Old Tax Regime. Includes HRA, 80C, NPS, professional tax, PF deductions.">
+<meta name="keywords" content="Indian salary calculator, income tax calculator 2024-25, new tax regime calculator, old tax regime, HRA exemption, 80C deduction, take home salary India">
+<meta property="og:title" content="Indian Salary & Tax Calculator 2024-25">
+<meta property="og:description" content="Calculate your exact take-home salary and income tax under New & Old Tax Regime for FY 2024-25">
+<meta property="og:type" content="website">
+
+<!-- Google AdSense — replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0f1a;
+  --surface: #111827;
+  --surface2: #1a2236;
+  --border: #1e2d45;
+  --border2: #2a3f5f;
+  --accent: #3b82f6;
+  --accent2: #60a5fa;
+  --accent-glow: rgba(59,130,246,0.15);
+  --green: #10b981;
+  --green-bg: rgba(16,185,129,0.1);
+  --red: #f87171;
+  --red-bg: rgba(248,113,113,0.08);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245,158,11,0.1);
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #475569;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Sora', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;min-height:100vh}
+
+/* Grid texture */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:0.3;pointer-events:none;z-index:0}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+/* HEADER */
+header{padding:28px 0 0;border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-size:17px;font-weight:700;letter-spacing:-0.3px}
+.logo-text span{color:var(--accent2)}
+.fy-badge{background:var(--accent-glow);border:1px solid var(--accent);color:var(--accent2);font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:0.5px}
+
+/* AD SLOT TOP */
+.ad-slot{background:var(--surface);border:1px dashed var(--border2);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;letter-spacing:0.5px;text-transform:uppercase}
+.ad-top{width:100%;height:90px;margin:20px 0}
+.ad-sidebar{width:100%;height:250px;margin-bottom:20px}
+.ad-bottom{width:100%;height:90px;margin:32px 0}
+
+/* HERO */
+.hero{padding:40px 0 32px;text-align:center}
+.hero h1{font-size:clamp(26px,4vw,42px);font-weight:700;letter-spacing:-1px;line-height:1.15;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero p{color:var(--text2);font-size:15px;max-width:560px;margin:0 auto 28px}
+.regime-tabs{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px}
+.regime-tab{padding:9px 24px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--text2);transition:all .2s;letter-spacing:0.2px}
+.regime-tab.active{background:var(--accent);color:#fff}
+
+/* MAIN LAYOUT */
+.calculator-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;padding-bottom:60px}
+@media(max-width:860px){.calculator-grid{grid-template-columns:1fr}}
+
+/* INPUT PANEL */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.panel-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.panel-title::before{content:'';width:3px;height:14px;background:var(--accent);border-radius:2px}
+
+.section-head{font-size:12px;font-weight:600;color:var(--accent2);text-transform:uppercase;letter-spacing:0.8px;margin:24px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.section-head:first-of-type{margin-top:0}
+
+.field{margin-bottom:16px}
+.field label{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px;font-weight:500}
+.field label .hint{font-size:11px;color:var(--text3);font-weight:400}
+.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.field select{cursor:pointer}
+.field input::placeholder{color:var(--text3)}
+
+.prefix-input{position:relative}
+.prefix-input span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-family:var(--mono);font-size:14px;pointer-events:none}
+.prefix-input input{padding-left:30px}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+.calc-btn{width:100%;margin-top:24px;padding:14px;background:var(--accent);color:#fff;font-family:var(--sans);font-size:15px;font-weight:700;border:none;border-radius:10px;cursor:pointer;letter-spacing:0.3px;transition:all .2s}
+.calc-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.calc-btn:active{transform:translateY(0)}
+
+/* RESULTS PANEL */
+.results{display:flex;flex-direction:column;gap:16px}
+
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+.result-card.highlight{border-color:var(--accent);background:linear-gradient(135deg,var(--surface) 0%,rgba(59,130,246,0.05) 100%)}
+
+.takehome-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px}
+.takehome-amount{font-family:var(--mono);font-size:32px;font-weight:500;color:var(--green);letter-spacing:-1px}
+.takehome-monthly{font-size:13px;color:var(--text2);margin-top:4px}
+
+.breakdown-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.breakdown-row:last-child{border-bottom:none}
+.breakdown-row .lbl{color:var(--text2)}
+.breakdown-row .val{font-family:var(--mono);font-weight:500;font-size:13px}
+.breakdown-row .val.neg{color:var(--red)}
+.breakdown-row .val.pos{color:var(--green)}
+.breakdown-row .val.neu{color:var(--text)}
+.breakdown-row.total-row{font-weight:600}
+.breakdown-row.total-row .lbl{color:var(--text)}
+
+.tax-slab-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.tax-slab-table th{text-align:left;color:var(--text3);font-weight:600;padding:6px 0;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:0.5px}
+.tax-slab-table td{padding:7px 0;border-bottom:1px solid var(--border);color:var(--text2)}
+.tax-slab-table td:last-child{text-align:right;font-family:var(--mono);color:var(--text)}
+.tax-slab-table tr:last-child td{border-bottom:none}
+
+.compare-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px}
+.compare-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-bottom:14px}
+.compare-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px}
+.compare-row .regime{color:var(--text2)}
+.compare-row .tax-amt{font-family:var(--mono);font-weight:500}
+.winner-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--green-bg);color:var(--green);border:1px solid var(--green);letter-spacing:0.5px;margin-left:8px}
+
+.bar-wrap{margin-top:6px}
+.bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:6px}
+.bar-track{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.bar-new{background:var(--accent)}
+.bar-old{background:var(--amber)}
+
+.info-pill{display:inline-flex;align-items:center;gap:6px;background:var(--amber-bg);border:1px solid rgba(245,158,11,0.3);color:var(--amber);font-size:11px;font-weight:500;padding:6px 12px;border-radius:8px;margin-top:12px;width:100%}
+
+/* EFFECTIVE RATE RING */
+.rate-wrap{display:flex;align-items:center;gap:16px;padding:12px 0}
+.rate-ring{width:64px;height:64px;flex-shrink:0}
+.rate-ring svg{transform:rotate(-90deg)}
+.rate-ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.rate-text{font-family:var(--mono);font-size:22px;font-weight:500;color:var(--text)}
+.rate-sub{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* TOOLTIP */
+.tooltip-wrap{position:relative;display:inline-block;margin-left:4px}
+.tooltip-icon{width:14px;height:14px;border-radius:50%;border:1px solid var(--text3);color:var(--text3);font-size:9px;display:inline-flex;align-items:center;justify-content:center;cursor:help;font-weight:700;vertical-align:middle}
+.tooltip-box{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1e2d45;border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:11px;color:var(--text2);width:200px;z-index:10;line-height:1.5;font-family:var(--sans)}
+.tooltip-wrap:hover .tooltip-box{display:block}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 0;margin-top:0;position:relative;z-index:1}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--text3)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none}
+.footer-links a:hover{color:var(--text2)}
+.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:24px;font-size:12px;color:var(--text3);line-height:1.6}
+
+/* EMPTY STATE */
+.empty-state{padding:40px 20px;text-align:center;color:var(--text3)}
+.empty-state .icon{font-size:40px;margin-bottom:12px;opacity:0.4}
+.empty-state p{font-size:13px}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.result-card{animation:fadeIn .3s ease both}
+.result-card:nth-child(2){animation-delay:.05s}
+.result-card:nth-child(3){animation-delay:.1s}
+.result-card:nth-child(4){animation-delay:.15s}
+
+/* RESPONSIVE */
+@media(max-width:600px){.row2,.row3{grid-template-columns:1fr}.hero h1{font-size:26px}.takehome-amount{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">₹</div>
+      <div class="logo-text">Salary<span>Calc</span>.in</div>
+    </div>
+    <span class="fy-badge">FY 2024–25</span>
+  </div>
+
+  <!-- AdSense Top Banner — replace ad slot ID -->
+  <div class="ad-top">
+    <ins class="adsbygoogle" style="display:block;width:100%;height:90px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="horizontal"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</div>
+</header>
+
+<div class="wrap">
+
+<div class="hero">
+  <h1>Indian Salary &amp; <em>Tax Calculator</em><br>FY 2024–25</h1>
+  <p>Calculate your exact take-home pay, income tax, and deductions under both New and Old Tax Regimes instantly.</p>
+  <div class="regime-tabs">
+    <button class="regime-tab active" id="tab-new" onclick="setRegime('new')">New Tax Regime</button>
+    <button class="regime-tab" id="tab-old" onclick="setRegime('old')">Old Tax Regime</button>
+  </div>
+</div>
+
+<div class="calculator-grid">
+
+  <!-- LEFT: INPUTS -->
+  <div>
+    <div class="panel">
+      <div class="panel-title">Your salary details</div>
+
+      <div class="section-head">Basic information</div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Annual CTC <span class="hint">Cost to Company</span></label>
+          <div class="prefix-input"><span>₹</span><input type="number" id="ctc" placeholder="1200000" min="0"></div>
+        </div>
+        <div class="field">
+          <label>Basic salary %<span class="hint">of CTC</span></label>
+          <input type="number" id="basicPct" value="40" min="20" max="60">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>HRA % <span class="hint">of Basic</span></label>
+          <input type="number" id="hraPct" value="50" min="0" max="100">
+        </div>
+        <div class="field">
+          <label>City type</label>
+          <select id="city">
+            <option value="metro">Metro (Mumbai/Delhi/Chennai/Kolkata)</option>
+            <option value="nonmetro">Non-Metro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Actual rent paid (annual)
+          <div class="tooltip-wrap"><span class="tooltip-icon">?</span><div class="tooltip-box">HRA exemption = min(HRA received, Rent paid - 10% of Basic, 50%/40% of Basic for metro/non-metro)</div></div>
+        </label>
+        <div class="prefix-input"><span>₹</span><input type="number" id="rent" placeholder="0" min="0"></div>
+      </div>
+
+      <div class="section-head">Deductions (Old Regime)</div>
+
+      <div class="row2">
+        <div class="field">
+          <label>80C investments
+            <div class="tooltip-wrap"><span class="tooltip-icon">?</span><div class="tooltip-box">PF, PPF, ELSS, LIC, home loan principal, NSC etc. Max ₹1.5L</div></div>
+          </label>
+          <div class="prefix-input"><span>₹</span><input type="number" id="sec80c" placeholder="150000" min="0" max="150000"></div>
+        </div>
+        <div class="field">
+          <label>80D health ins.
+            <div class="tooltip-wrap"><span class="tooltip-icon">?</span><div class="tooltip-box">Health insurance premium. Max ₹25,000 (₹50,000 for senior citizens)</div></div>
+          </label>
+          <div class="prefix-input"><span>₹</span><input type="number" id="sec80d" placeholder="25000" min="0"></div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>80CCD(1B) NPS
+            <div class="tooltip-wrap"><span class="tooltip-icon">?</span><div class="tooltip-box">Additional NPS contribution over 80C. Max ₹50,000 extra deduction.</div></div>
+          </label>
+          <div class="prefix-input"><span>₹</span><input type="number" id="sec80ccd" placeholder="50000" min="0" max="50000"></div>
+        </div>
+        <div class="field">
+          <label>Home loan interest
+            <div class="tooltip-wrap"><span class="tooltip-icon">?</span><div class="tooltip-box">Section 24(b) — Max ₹2L for self-occupied property</div></label>
+          <div class="prefix-input"><span>₹</span><input type="number" id="homeLoan" placeholder="0" min="0"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Other deductions (80E, 80G, etc.)</label>
+        <div class="prefix-input"><span>₹</span><input type="number" id="otherDeductions" placeholder="0" min="0"></div>
+      </div>
+
+      <div class="section-head">Employer contributions</div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Employee PF % <span class="hint">of Basic</span></label>
+          <input type="number" id="pfPct" value="12" min="0" max="12">
+        </div>
+        <div class="field">
+          <label>Professional tax (annual)</label>
+          <div class="prefix-input"><span>₹</span><input type="number" id="profTax" value="2400" min="0"></div>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">Calculate my take-home salary →</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: RESULTS + SIDEBAR AD -->
+  <div class="results" id="results">
+
+    <!-- AdSense Sidebar -->
+    <div class="ad-sidebar">
+      <ins class="adsbygoogle" style="display:block;width:100%;height:250px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0987654321" data-ad-format="rectangle"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="result-card" style="text-align:center;color:var(--text3);padding:40px 20px">
+      <div style="font-size:36px;margin-bottom:12px;opacity:0.3">₹</div>
+      <p style="font-size:13px">Enter your CTC above and click<br><strong style="color:var(--text2)">Calculate</strong> to see your breakdown</p>
+    </div>
+  </div>
+
+</div><!-- end calculator-grid -->
+
+<!-- BOTTOM AD -->
+<div class="ad-bottom">
+  <ins class="adsbygoogle" style="display:block;width:100%;height:90px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1122334455" data-ad-format="horizontal"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <strong style="color:var(--text2)">Disclaimer:</strong> This calculator is for informational purposes only and is based on FY 2024-25 tax slabs. Actual tax liability may vary based on individual circumstances, exemptions, and the Income Tax Act. Please consult a qualified CA or tax professional for precise tax planning.
+</div>
+
+</div><!-- end wrap -->
+
+<footer>
+<div class="wrap">
+  <div class="footer-inner">
+    <div class="footer-copy">© 2025 SalaryCalc.in · Free Indian Tax Calculator · FY 2024-25</div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+</footer>
+
+<script>
+let currentRegime = 'new';
+
+function setRegime(r) {
+  currentRegime = r;
+  document.getElementById('tab-new').classList.toggle('active', r === 'new');
+  document.getElementById('tab-old').classList.toggle('active', r === 'old');
+  const oldFields = document.querySelectorAll('.old-regime-field');
+  oldFields.forEach(f => f.style.opacity = r === 'old' ? '1' : '0.4');
+  calculate();
+}
+
+function fmt(n) {
+  if (n === undefined || n === null || isNaN(n)) return '₹0';
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+
+function fmtPct(n) {
+  return (Math.round(n * 10) / 10).toFixed(1) + '%';
+}
+
+function calcNewRegimeTax(income) {
+  // New Regime FY 2024-25 slabs (Budget 2024)
+  // Standard deduction of ₹75,000 allowed
+  const sd = 75000;
+  const taxable = Math.max(0, income - sd);
+  // Rebate u/s 87A if income <= 7L (taxable income after SD)
+  const slabs = [
+    [300000, 0],
+    [300000, 0.05],
+    [400000, 0.10],
+    [400000, 0.15],
+    [400000, 0.20],
+    [Infinity, 0.30]
+  ];
+  let tax = 0;
+  let remaining = taxable;
+  const slabBreakdown = [];
+  const limits = [0, 300000, 600000, 900000, 1200000, 1500000];
+  for (let i = 0; i < slabs.length; i++) {
+    const [size, rate] = slabs[i];
+    const chunk = Math.min(remaining, size);
+    const t = chunk * rate;
+    if (chunk > 0) slabBreakdown.push({ range: limits[i], to: Math.min(limits[i] + size, taxable), rate, tax: t });
+    tax += t;
+    remaining -= chunk;
+    if (remaining <= 0) break;
+  }
+  // 87A rebate: if taxable income <= 7,00,000 full tax rebate
+  if (taxable <= 700000) tax = 0;
+  // Marginal relief if slightly above 7L
+  if (taxable > 700000 && tax > taxable - 700000) tax = taxable - 700000;
+  const cess = tax * 0.04;
+  return { tax, cess, total: tax + cess, taxable, sd, slabBreakdown };
+}
+
+function calcOldRegimeTax(income, hra, sec80c, sec80d, sec80ccd, homeLoan, other) {
+  const sd = 50000; // standard deduction
+  const totalDeductions = Math.min(sec80c, 150000) + Math.min(sec80d, 50000) + Math.min(sec80ccd, 50000) + Math.min(homeLoan, 200000) + other;
+  const hraExemption = hra;
+  const taxable = Math.max(0, income - sd - totalDeductions - hraExemption);
+
+  const slabs = [
+    [250000, 0],
+    [250000, 0.05],
+    [500000, 0.20],
+    [Infinity, 0.30]
+  ];
+  let tax = 0;
+  let remaining = taxable;
+  const slabBreakdown = [];
+  const limits = [0, 250000, 500000, 1000000];
+  for (let i = 0; i < slabs.length; i++) {
+    const [size, rate] = slabs[i];
+    const chunk = Math.min(remaining, size);
+    const t = chunk * rate;
+    if (chunk > 0) slabBreakdown.push({ range: limits[i], to: Math.min(limits[i] + size, taxable), rate, tax: t });
+    tax += t;
+    remaining -= chunk;
+    if (remaining <= 0) break;
+  }
+  // 87A rebate if taxable <= 5L
+  if (taxable <= 500000) tax = 0;
+  const cess = tax * 0.04;
+  return { tax, cess, total: tax + cess, taxable, sd, totalDeductions, hraExemption, slabBreakdown };
+}
+
+function calculate() {
+  const ctc = parseFloat(document.getElementById('ctc').value) || 0;
+  if (!ctc) return;
+
+  const basicPct = parseFloat(document.getElementById('basicPct').value) / 100 || 0.4;
+  const hraPct = parseFloat(document.getElementById('hraPct').value) / 100 || 0.5;
+  const pfPct = parseFloat(document.getElementById('pfPct').value) / 100 || 0.12;
+  const rent = parseFloat(document.getElementById('rent').value) || 0;
+  const city = document.getElementById('city').value;
+  const profTax = parseFloat(document.getElementById('profTax').value) || 2400;
+  const sec80c = parseFloat(document.getElementById('sec80c').value) || 0;
+  const sec80d = parseFloat(document.getElementById('sec80d').value) || 0;
+  const sec80ccd = parseFloat(document.getElementById('sec80ccd').value) || 0;
+  const homeLoan = parseFloat(document.getElementById('homeLoan').value) || 0;
+  const otherDed = parseFloat(document.getElementById('otherDeductions').value) || 0;
+
+  // Compute salary components
+  const basic = ctc * basicPct;
+  const hra = basic * hraPct;
+  const pf = basic * pfPct; // employee PF
+  const pfEmployer = pf;    // employer PF (part of CTC)
+  const grossSalary = ctc - pfEmployer; // gross in-hand before deductions
+
+  // HRA Exemption (Old Regime)
+  const metroFactor = city === 'metro' ? 0.5 : 0.4;
+  const hraReceived = hra;
+  const hraExempt = Math.min(hraReceived, Math.max(0, rent - 0.1 * basic), metroFactor * basic);
+
+  // Gross taxable income (before deductions)
+  const grossTaxableIncome = grossSalary; // professional tax & PF also reduce taxable
+
+  // New Regime
+  const newResult = calcNewRegimeTax(grossTaxableIncome);
+
+  // Old Regime
+  const oldResult = calcOldRegimeTax(grossTaxableIncome, hraExempt, sec80c, sec80d, sec80ccd, homeLoan, otherDed);
+
+  const activeResult = currentRegime === 'new' ? newResult : oldResult;
+
+  // Take home
+  const annualTakeHome = ctc - pf - profTax - activeResult.total - pfEmployer;
+  const monthlyTakeHome = annualTakeHome / 12;
+  const effectiveRate = ctc > 0 ? (activeResult.total / ctc) * 100 : 0;
+
+  // Better regime
+  const betterRegime = newResult.total <= oldResult.total ? 'new' : 'old';
+  const saving = Math.abs(newResult.total - oldResult.total);
+
+  renderResults({
+    ctc, basic, hra, pf, pfEmployer, profTax,
+    grossSalary, annualTakeHome, monthlyTakeHome,
+    activeResult, newResult, oldResult,
+    effectiveRate, betterRegime, saving,
+    hraExempt
+  });
+}
+
+function renderResults(d) {
+  const r = document.getElementById('results');
+  const isNew = currentRegime === 'new';
+  const res = d.activeResult;
+
+  const ringPct = Math.min(d.effectiveRate, 35);
+  const circumference = 2 * Math.PI * 24;
+  const dash = (ringPct / 35) * circumference;
+
+  let slabRows = res.slabBreakdown.map(s => `
+    <tr>
+      <td>${fmt(s.range)} – ${s.rate === 0.30 ? 'above' : fmt(s.to)}</td>
+      <td>${Math.round(s.rate * 100)}%</td>
+      <td>${fmt(s.tax)}</td>
+    </tr>`).join('');
+
+  const newPct = d.ctc > 0 ? (d.newResult.total / d.ctc * 100) : 0;
+  const oldPct = d.ctc > 0 ? (d.oldResult.total / d.ctc * 100) : 0;
+  const maxPct = Math.max(newPct, oldPct, 1);
+
+  r.innerHTML = `
+    <div class="result-card highlight">
+      <div class="takehome-label">Monthly take-home salary</div>
+      <div class="takehome-amount">${fmt(d.monthlyTakeHome)}</div>
+      <div class="takehome-monthly">${fmt(d.annualTakeHome)} per year · ${currentRegime === 'new' ? 'New' : 'Old'} Regime</div>
+
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+        <div class="rate-wrap">
+          <div class="rate-ring">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="24" stroke="var(--border2)" stroke-width="6" fill="none"/>
+              <circle cx="32" cy="32" r="24" stroke="${d.effectiveRate > 20 ? 'var(--amber)' : 'var(--accent)'}" stroke-width="6" fill="none"
+                stroke-dasharray="${dash} ${circumference}" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="rate-text">${fmtPct(d.effectiveRate)}</div>
+            <div class="rate-sub">Effective tax rate on CTC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="panel-title">Salary breakdown</div>
+      <div class="breakdown-row"><span class="lbl">Gross CTC</span><span class="val neu">${fmt(d.ctc)}</span></div>
+      <div class="breakdown-row"><span class="lbl">Basic salary</span><span class="val neu">${fmt(d.basic)}</span></div>
+      <div class="breakdown-row"><span class="lbl">HRA</span><span class="val neu">${fmt(d.hra)}</span></div>
+      <div class="breakdown-row"><span class="lbl">Employee PF (12%)</span><span class="val neg">− ${fmt(d.pf)}</span></div>
+      <div class="breakdown-row"><span class="lbl">Employer PF (12%)</span><span class="val neg">− ${fmt(d.pfEmployer)}</span></div>
+      <div class="breakdown-row"><span class="lbl">Professional tax</span><span class="val neg">− ${fmt(d.profTax)}</span></div>
+      ${isNew ? '' : `<div class="breakdown-row"><span class="lbl">HRA exemption (80GG)</span><span class="val pos">− ${fmt(d.hraExempt)}</span></div>`}
+      ${isNew ? `<div class="breakdown-row"><span class="lbl">Standard deduction</span><span class="val pos">− ₹75,000</span></div>` : `<div class="breakdown-row"><span class="lbl">Standard deduction</span><span class="val pos">− ₹50,000</span></div>`}
+      ${!isNew && res.totalDeductions > 0 ? `<div class="breakdown-row"><span class="lbl">Other deductions (80C/D/NPS)</span><span class="val pos">− ${fmt(res.totalDeductions)}</span></div>` : ''}
+      <div class="breakdown-row total-row"><span class="lbl">Taxable income</span><span class="val neu">${fmt(res.taxable)}</span></div>
+      <div class="breakdown-row"><span class="lbl">Income tax</span><span class="val neg">− ${fmt(res.tax)}</span></div>
+      <div class="breakdown-row"><span class="lbl">Health &amp; education cess (4%)</span><span class="val neg">− ${fmt(res.cess)}</span></div>
+      <div class="breakdown-row total-row" style="padding-top:10px;margin-top:4px;border-top:2px solid var(--border)">
+        <span class="lbl" style="color:var(--green)">Annual take-home</span>
+        <span class="val pos">${fmt(d.annualTakeHome)}</span>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="panel-title">Tax slab breakdown</div>
+      <table class="tax-slab-table">
+        <thead><tr><th>Income range</th><th>Rate</th><th>Tax</th></tr></thead>
+        <tbody>${slabRows || '<tr><td colspan="3" style="color:var(--green);text-align:center;padding:12px 0">No tax — covered by 87A rebate</td></tr>'}</tbody>
+      </table>
+    </div>
+
+    <div class="result-card">
+      <div class="panel-title">Regime comparison</div>
+      <div class="compare-box">
+        <div class="compare-title">Annual tax liability</div>
+        <div class="compare-row">
+          <span class="regime">New Regime ${d.betterRegime === 'new' ? '<span class="winner-badge">BETTER</span>' : ''}</span>
+          <span class="tax-amt" style="color:var(--betterRegime === 'new' ? '--green' : '--text')">${fmt(d.newResult.total)}</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-track"><div class="bar-fill bar-new" style="width:${Math.round((d.newResult.total/d.ctc)*100 / maxPct * 100)}%"></div></div>
+        </div>
+        <div class="compare-row">
+          <span class="regime">Old Regime ${d.betterRegime === 'old' ? '<span class="winner-badge">BETTER</span>' : ''}</span>
+          <span class="tax-amt">${fmt(d.oldResult.total)}</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-track"><div class="bar-fill bar-old" style="width:${Math.round((d.oldResult.total/d.ctc)*100 / maxPct * 100)}%"></div></div>
+        </div>
+      </div>
+      <div class="info-pill">
+        💡 You save ${fmt(d.saving)}/yr with the <strong style="margin:0 4px">${d.betterRegime === 'new' ? 'New' : 'Old'} Regime</strong>
+      </div>
+    </div>
+
+    <div style="margin-top:4px">
+      <ins class="adsbygoogle" style="display:block;width:100%;height:250px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5566778899" data-ad-format="rectangle"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>
+    </div>
+  `;
+}
+
+// Auto-calculate on input change
+document.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('input', () => {
+    if (document.getElementById('ctc').value) calculate();
+  });
+});
+</script>
+</body>
+</html>
